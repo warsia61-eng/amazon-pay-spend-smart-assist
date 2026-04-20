@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spend Smart Assist — Amazon Pay · UX Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amz-orange: #FF9900;
+  --amz-orange-light: #FFB347;
+  --amz-orange-pale: #FFF3E0;
+  --amz-navy: #131921;
+  --amz-navy-mid: #1a2332;
+  --amz-teal: #00897B;
+  --amz-teal-light: #4DB6AC;
+  --amz-teal-pale: #E0F2F1;
+  --ink: #0d1117;
+  --ink-mid: #1f2937;
+  --ink-soft: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --surface: #F9FAFB;
+  --white: #FFFFFF;
+  --success: #059669;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --f-display: 'Fraunces', serif;
+  --f-body: 'Plus Jakarta Sans', sans-serif;
+  --f-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--f-body);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+img, video, iframe { max-width: 100%; }
+
+/* ─── NAV ─────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(19, 25, 33, 0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,153,0,0.15);
+  padding: 0 48px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-left { display: flex; align-items: center; gap: 16px; }
+.nav-amz-logo {
+  font-family: var(--f-body);
+  font-weight: 800; font-size: 18px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.nav-amz-logo span { color: var(--amz-orange); }
+
+.nav-feature-name {
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.06em;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255,255,255,0.12);
+}
+
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--amz-orange); }
+
+.nav-badge {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  background: var(--amz-orange); color: var(--ink);
+  padding: 4px 12px; border-radius: 100px;
+  text-transform: uppercase;
+}
+
+/* ─── HERO ────────────────────────────────── */
+.hero {
+  background: var(--amz-navy);
+  padding: 140px 64px 100px;
+  position: relative; overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 700px; height: 700px;
+  background: radial-gradient(ellipse at top right, rgba(255,153,0,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--white));
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--amz-orange);
+  box-shadow: 0 0 16px rgba(255,153,0,0.6);
+}
+
+.hero-eyebrow-text {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+
+.hero-title {
+  font-family: var(--f-display);
+  font-size: clamp(52px, 6vw, 80px);
+  line-height: 0.95; letter-spacing: -2px;
+  color: var(--white);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--amz-orange);
+}
+
+.hero-subtitle {
+  font-family: var(--f-display);
+  font-size: 20px;
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+.hero-meta-row {
+  display: flex; gap: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; overflow: hidden;
+}
+
+.hero-meta-item {
+  padding: 20px 28px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  flex: 1;
+}
+.hero-meta-item:last-child { border-right: none; }
+
+.hero-meta-label {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-bottom: 6px;
+}
+
+.hero-meta-value {
+  font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85);
+}
+
+/* ─── PHONE MOCKUP ────────────────────────── */
+.phone-frame {
+  width: 320px; height: 620px;
+  background: var(--amz-navy-mid);
+  border-radius: 48px;
+  border: 2px solid rgba(255,255,255,0.08);
+  position: relative;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  margin: 0 auto;
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.phone-notch {
+  height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-notch-pill {
+  width: 90px; height: 12px;
+  background: var(--amz-navy);
+  border-radius: 100px;
+}
+
+.phone-screen {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Screen 1 - Payment Success */
+.screen-payment {
+  position: absolute; inset: 0;
+  background: #f0f2f5;
+  display: flex; flex-direction: column;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pay-status-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 20px 4px;
+  font-size: 11px; font-weight: 600;
+  color: var(--ink);
+}
+
+.pay-success-sheet {
+  background: var(--white);
+  border-radius: 24px 24px 0 0;
+  flex: 1;
+  padding: 24px 20px 20px;
+  display: flex; flex-direction: column; gap: 16px;
+  overflow: hidden;
+}
+
+.pay-success-header {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pay-success-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: #E8F5E9;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.pay-merchant { font-size: 16px; font-weight: 700; color: var(--ink); }
+.pay-amount { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -1px; }
+.pay-status-text { font-size: 12px; color: var(--success); font-weight: 600; }
+
+.pay-detail-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+}
+
+.pay-detail-label { font-size: 12px; color: var(--muted); }
+.pay-detail-value { font-size: 12px; font-weight: 600; color: var(--ink); }
+
+/* SMART ALERT CARD */
+.smart-alert-card {
+  background: linear-gradient(135deg, #FFF8E8 0%, #FFF3E0 100%);
+  border: 1.5px solid rgba(255,153,0,0.25);
+  border-radius: 16px;
+  padding: 14px 16px;
+  position: relative; overflow: hidden;
+  animation: alertSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both;
+}
+
+@keyframes alertSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.smart-alert-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--amz-orange), var(--amz-orange-light));
+}
+
+.alert-top-row {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+
+.alert-icon { font-size: 16px; }
+.alert-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--amz-orange);
+}
+.alert-dismiss {
+  margin-left: auto; font-size: 16px; color: var(--muted);
+  cursor: pointer; line-height: 1;
+  background: none; border: none; padding: 0;
+}
+
+.alert-message {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  line-height: 1.4; margin-bottom: 10px;
+}
+
+.alert-progress-wrap {
+  background: rgba(0,0,0,0.07);
+  border-radius: 100px; height: 6px;
+  overflow: hidden; margin-bottom: 8px;
+}
+
+.alert-progress-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--amz-orange), #FF5722);
+  width: 75%;
+  animation: progressGrow 1s cubic-bezier(0.4, 0, 0.2, 1) 1.2s both;
+}
+
+@keyframes progressGrow {
+  from { width: 0; }
+  to { width: 75%; }
+}
+
+.alert-meta-row {
+  display: flex; justify-content: space-between;
+}
+
+.alert-meta-text { font-size: 11px; color: var(--muted); }
+.alert-cta {
+  font-size: 11px; font-weight: 700; color: var(--amz-orange);
+  text-decoration: none; cursor: pointer;
+  background: none; border: none; padding: 0;
+}
+
+.pay-home-btn {
+  margin-top: auto;
+  background: var(--amz-orange);
+  color: var(--ink); font-weight: 700; font-size: 14px;
+  border: none; border-radius: 12px;
+  padding: 14px; cursor: pointer; width: 100%;
+}
+
+/* Screen 2 - Insights */
+.screen-insights {
+  position: absolute; inset: 0;
+  background: var(--white);
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.screen-insights.active { opacity: 1; pointer-events: all; }
+
+.ins-header {
+  padding: 12px 20px 8px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.ins-back-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  cursor: pointer; margin-bottom: 4px;
+}
+
+.ins-title { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+.ins-subtitle { font-size: 11px; color: var(--muted); }
+
+.ins-body {
+  flex: 1; overflow-y: auto; padding: 16px 16px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.ins-period-tabs {
+  display: flex; gap: 6px;
+}
+
+.ins-tab {
+  font-size: 11px; font-weight: 600; padding: 6px 14px;
+  border-radius: 100px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); cursor: pointer;
+}
+
+.ins-tab.active {
+  background: var(--amz-navy); color: var(--white); border-color: var(--amz-navy);
+}
+
+.ins-total-card {
+  background: var(--amz-navy);
+  border-radius: 16px; padding: 16px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+
+.ins-total-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+.ins-total-amount {
+  font-size: 28px; font-weight: 800; color: var(--white);
+  letter-spacing: -1px;
+}
+
+.ins-budget-right { text-align: right; }
+.ins-budget-label { font-size: 10px; color: rgba(255,255,255,0.3); margin-bottom: 4px; }
+.ins-budget-pct { font-size: 20px; font-weight: 800; color: var(--amz-orange); }
+
+.ins-cat-section-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.ins-cat-row {
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.ins-cat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px;
+}
+
+.ins-cat-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+
+.ins-cat-left { display: flex; align-items: center; gap: 8px; }
+.ins-cat-emoji { font-size: 18px; }
+.ins-cat-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.ins-cat-txns { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+.ins-cat-right { text-align: right; }
+.ins-cat-amount { font-size: 14px; font-weight: 700; color: var(--ink); }
+.ins-cat-pct-text { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+.ins-cat-bar-wrap {
+  height: 4px; border-radius: 100px;
+  background: var(--border); overflow: hidden;
+}
+
+.ins-cat-bar {
+  height: 100%; border-radius: 100px;
+  transition: width 1s ease;
+}
+
+.bar-orange { background: var(--amz-orange); }
+.bar-teal { background: var(--amz-teal); }
+.bar-blue { background: #3B82F6; }
+.bar-purple { background: #8B5CF6; }
+.bar-red { background: var(--danger); }
+
+.ins-suggestion-card {
+  background: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+  border: 1px solid rgba(0,137,123,0.2);
+  border-radius: 16px; padding: 14px 16px;
+  position: relative; overflow: hidden;
+}
+
+.ins-sug-top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+
+.ins-sug-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--amz-teal);
+}
+
+.ins-sug-text { font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.4; }
+.ins-sug-action {
+  display: inline-block; margin-top: 10px;
+  font-size: 12px; font-weight: 700; color: var(--amz-teal);
+  cursor: pointer;
+}
+
+/* Screen 3 - Settings */
+.screen-settings {
+  position: absolute; inset: 0;
+  background: var(--surface);
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.screen-settings.active { opacity: 1; pointer-events: all; }
+
+.set-header {
+  background: var(--white);
+  padding: 12px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.set-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 2px; }
+.set-sub { font-size: 11px; color: var(--muted); }
+
+.set-body {
+  flex: 1; overflow-y: auto; padding: 14px 14px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.set-section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0 4px;
+}
+
+.set-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+}
+
+.set-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.set-row:last-child { border-bottom: none; }
+
+.set-row-icon {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+
+.set-row-content { flex: 1; }
+.set-row-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.set-row-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+/* Toggle */
+.toggle {
+  width: 40px; height: 24px; border-radius: 100px;
+  position: relative; cursor: pointer;
+  transition: background 0.3s; flex-shrink: 0;
+  border: none;
+}
+
+.toggle.on { background: var(--amz-orange); }
+.toggle.off { background: var(--border); }
+
+.toggle::after {
+  content: '';
+  position: absolute; top: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toggle.on::after { left: calc(100% - 21px); }
+.toggle.off::after { left: 3px; }
+
+.set-budget-input {
+  display: flex; align-items: center; gap: 6px;
+}
+
+.set-budget-val {
+  font-size: 14px; font-weight: 700; color: var(--amz-orange);
+  background: var(--amz-orange-pale);
+  padding: 4px 10px; border-radius: 8px;
+  border: none; width: 80px; text-align: center;
+}
+
+/* ─── CASE STUDY CONTENT ──────────────────── */
+.cs-section {
+  padding: 100px 64px;
+  border-top: 1px solid var(--border);
+  max-width: 1200px; margin: 0 auto;
+}
+
+.cs-section.full-bleed {
+  max-width: none;
+  padding: 100px 64px;
+}
+
+.cs-section.dark {
+  background: var(--amz-navy);
+  color: var(--white);
+}
+
+.cs-label {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.cs-label.light { color: rgba(255,255,255,0.3); }
+
+.cs-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--amz-orange-pale); border: 1px solid rgba(255,153,0,0.3);
+  font-size: 11px; font-weight: 700; color: var(--amz-orange);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.cs-num.light {
+  background: rgba(255,153,0,0.1); border-color: rgba(255,153,0,0.2);
+}
+
+.cs-h2 {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.05; letter-spacing: -1.5px;
+  font-weight: 600; margin-bottom: 20px;
+  max-width: 700px;
+}
+
+.cs-h2 em { font-style: italic; color: var(--amz-orange); }
+.cs-h2.light em { color: var(--amz-orange-light); }
+
+.cs-body {
+  font-size: 15px; color: var(--ink-soft); line-height: 1.8;
+  max-width: 660px; margin-bottom: 40px;
+}
+
+.cs-body.light { color: rgba(255,255,255,0.55); }
+
+/* STAT CARDS */
+.stat-grid {
+  display: grid; gap: 16px;
+}
+
+.stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px 24px;
+  background: var(--surface);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
+
+.stat-card.dark-card {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.stat-number {
+  font-family: var(--f-display);
+  font-size: 48px; font-weight: 600; letter-spacing: -2px;
+  line-height: 1; margin-bottom: 8px;
+}
+
+.num-orange { color: var(--amz-orange); }
+.num-teal { color: var(--amz-teal-light); }
+.num-white { color: var(--white); }
+.num-green { color: #34D399; }
+.num-blue { color: #60A5FA; }
+
+.stat-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.stat-label.light { color: rgba(255,255,255,0.3); }
+
+.stat-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.stat-desc.light { color: rgba(255,255,255,0.4); }
+
+/* QUOTE */
+.quote-block {
+  background: var(--amz-orange-pale);
+  border-left: 4px solid var(--amz-orange);
+  border-radius: 0 16px 16px 0;
+  padding: 24px 28px;
+  margin: 32px 0;
+}
+
+.quote-text {
+  font-family: var(--f-display);
+  font-size: 20px; font-style: italic;
+  color: var(--ink); line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.quote-source { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* TWO-COL LAYOUT */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: start;
+}
+
+/* PROCESS TABLE */
+.process-table {
+  border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+}
+
+.process-row {
+  display: grid; grid-template-columns: 180px 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.process-row:last-child { border-bottom: none; }
+.process-row.header { background: var(--amz-navy); }
+
+.process-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.process-cell:last-child { border-right: none; }
+
+.process-row.header .process-cell {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.06);
+}
+
+.process-stage {
+  font-weight: 700; font-size: 13px; color: var(--amz-orange);
+}
+
+/* SYSTEM DIAGRAM */
+.system-flow {
+  display: flex; gap: 0; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+  margin-top: 40px;
+}
+
+.flow-node {
+  flex: 1; padding: 24px 20px;
+  border-right: 1px solid var(--border);
+  text-align: center; position: relative;
+}
+
+.flow-node:last-child { border-right: none; }
+
+.flow-icon {
+  font-size: 28px; margin-bottom: 10px;
+  display: block;
+}
+
+.flow-title {
+  font-size: 12px; font-weight: 700; color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.flow-items {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.flow-items li {
+  font-size: 11px; color: var(--muted);
+  background: var(--border);
+  border-radius: 6px; padding: 3px 8px;
+}
+
+.flow-arrow {
+  font-size: 20px; color: var(--amz-orange);
+  position: absolute; right: -14px; top: 50%;
+  transform: translateY(-50%); z-index: 2;
+  background: var(--surface);
+}
+
+/* MICROCOPY TABLE */
+.microcopy-grid {
+  display: flex; flex-direction: column; gap: 16px; margin-top: 40px;
+}
+
+.micro-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 24px;
+  display: grid; grid-template-columns: 120px 1fr 120px;
+  gap: 16px; align-items: center;
+}
+
+.micro-context {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--amz-orange);
+}
+
+.micro-copy {
+  font-size: 14px; color: var(--ink); line-height: 1.5;
+}
+
+.micro-copy strong { font-weight: 700; }
+
+.micro-tone {
+  font-size: 11px; color: var(--muted);
+  background: var(--border);
+  padding: 4px 10px; border-radius: 100px;
+  text-align: center;
+}
+
+/* DECISION CARDS */
+.decision-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-top: 40px;
+}
+
+.decision-card {
+  border-radius: 20px; padding: 28px 24px;
+  border: 1px solid;
+}
+
+.decision-card.chosen {
+  background: #ECFDF5; border-color: #6EE7B7;
+}
+
+.decision-card.rejected {
+  background: #FEF2F2; border-color: #FECACA;
+  opacity: 0.7;
+}
+
+.decision-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  display: inline-block; margin-bottom: 14px;
+}
+
+.badge-chosen { background: #D1FAE5; color: var(--success); }
+.badge-rejected { background: #FEE2E2; color: var(--danger); }
+
+.decision-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.decision-reason { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* METRICS TABLE */
+.metrics-table {
+  border: 1px solid var(--border); border-radius: 20px;
+  overflow: hidden; margin-top: 40px;
+}
+
+.metrics-row {
+  display: grid; grid-template-columns: 200px 1fr 180px 180px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+
+.metrics-row:last-child { border-bottom: none; }
+.metrics-row.header { background: var(--amz-navy); }
+
+.metrics-cell {
+  padding: 16px 20px; font-size: 13px;
+  border-right: 1px solid var(--border);
+}
+
+.metrics-cell:last-child { border-right: none; }
+
+.metrics-row.header .metrics-cell {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  border-color: rgba(255,255,255,0.06);
+}
+
+.metrics-metric-name { font-weight: 700; color: var(--ink); }
+.metrics-target {
+  font-weight: 700; color: var(--amz-orange);
+  font-family: var(--f-mono);
+}
+
+/* IMPACT SECTION */
+.impact-hero {
+  background: linear-gradient(135deg, var(--amz-navy) 0%, #1a2a1a 100%);
+  border-radius: 28px; padding: 48px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px; align-items: center;
+  margin-top: 40px;
+}
+
+.impact-big {
+  font-family: var(--f-display);
+  font-size: 80px; font-weight: 600; letter-spacing: -4px;
+  line-height: 1; color: var(--amz-orange);
+}
+
+.impact-label { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 8px; }
+.impact-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+/* RECRUITER SECTION */
+.recruiter-section {
+  background: var(--amz-orange);
+  padding: 100px 64px;
+}
+
+.recruiter-inner {
+  max-width: 900px; margin: 0 auto; text-align: center;
+}
+
+.recruiter-title {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 600; letter-spacing: -1.5px;
+  color: var(--amz-navy); margin-bottom: 32px;
+  line-height: 1.1;
+}
+
+.recruiter-points {
+  display: flex; flex-direction: column; gap: 20px;
+  text-align: left; margin-bottom: 48px;
+}
+
+.recruiter-point {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: rgba(0,0,0,0.06); border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.rp-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.rp-text { font-size: 16px; font-weight: 600; color: var(--amz-navy); line-height: 1.5; }
+
+.recruiter-byline {
+  font-size: 13px; color: rgba(19,25,33,0.5); font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* SCREEN TABS */
+.phone-tabs {
+  display: flex; justify-content: center; gap: 8px;
+  margin-top: 24px;
+}
+
+.phone-tab {
+  font-size: 12px; font-weight: 600; padding: 8px 18px;
+  border-radius: 100px; cursor: pointer; transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5);
+}
+
+.phone-tab.active {
+  background: var(--amz-orange); color: var(--amz-navy);
+  border-color: var(--amz-orange);
+}
+
+/* SCROLL FX */
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* INLINE BADGE */
+.inline-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 3px 10px; border-radius: 100px;
+  background: var(--amz-orange-pale); color: var(--amz-orange);
+  vertical-align: middle;
+}
+
+/* EDGE CASE LIST */
+.edge-list {
+  display: flex; flex-direction: column; gap: 12px; margin-top: 32px;
+}
+
+.edge-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 20px;
+}
+
+.edge-icon { font-size: 20px; flex-shrink: 0; }
+.edge-content { flex: 1; }
+.edge-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.edge-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: var(--amz-navy); padding: 48px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-logo {
+  font-family: var(--f-body); font-weight: 800; font-size: 18px;
+  color: var(--white);
+}
+
+.footer-logo span { color: var(--amz-orange); }
+
+.footer-note { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* INTERACTION SECTION */
+.interaction-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px; margin-top: 40px;
+}
+
+.int-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px 20px;
+}
+
+.int-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.int-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.int-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.int-spec {
+  margin-top: 10px;
+  font-family: var(--f-mono); font-size: 11px;
+  color: var(--amz-orange); background: var(--amz-orange-pale);
+  padding: 4px 10px; border-radius: 6px; display: inline-block;
+}
+
+/* HYPOTHESIS BOX */
+.hypothesis-box {
+  background: var(--amz-navy); border-radius: 24px;
+  padding: 40px 48px; margin-top: 40px;
+  position: relative; overflow: hidden;
+}
+
+.hypothesis-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--amz-orange), var(--amz-orange-light));
+}
+
+.hypothesis-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--amz-orange);
+  margin-bottom: 16px;
+}
+
+.hypothesis-text {
+  font-family: var(--f-display); font-size: 22px;
+  color: var(--white); line-height: 1.5; font-style: italic;
+  margin-bottom: 24px;
+}
+
+.hypothesis-parts {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+}
+
+.hyp-part {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 14px 16px;
+}
+
+.hyp-part-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  margin-bottom: 6px;
+}
+
+.hyp-part-val { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+/* ─── SCROLL PROGRESS BAR ─────────────────── */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 300;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--amz-orange), var(--amz-orange-light));
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ─── TOKEN ROW (Design System) ──────────── */
+.token-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.token-swatch {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+}
+.token-info { flex: 1; min-width: 0; }
+.token-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+.token-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.token-list { display: flex; flex-direction: column; gap: 8px; }
+
+/* ─── TYPE SPECIMEN ───────────────────────── */
+.type-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.type-sample-xl {
+  font-family: var(--f-body); font-size: clamp(18px, 3vw, 22px);
+  font-weight: 800; margin-bottom: 4px; line-height: 1.2;
+}
+.type-sample-body {
+  font-family: var(--f-body); font-size: 15px; font-weight: 400;
+  color: var(--ink-soft); margin-bottom: 4px; line-height: 1.6;
+}
+.type-sample-mono {
+  font-family: var(--f-mono); font-size: 14px; font-weight: 500;
+  color: var(--amz-orange);
+}
+.type-label { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+
+/* ─── SPACING SCALE ───────────────────────── */
+.spacing-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
+}
+.spacing-scale {
+  display: flex; gap: 6px; align-items: flex-end; height: 64px;
+}
+.spacing-col {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-end; gap: 5px; flex: 1;
+}
+.spacing-bar {
+  width: 100%; border-radius: 3px; background: var(--amz-orange);
+}
+.spacing-val { font-size: 9px; color: var(--muted); white-space: nowrap; }
+
+/* ─── METRICS CARD (mobile-first alt layout) */
+.metrics-card-list {
+  display: none; /* shown only on mobile via media query */
+  flex-direction: column; gap: 12px; margin-top: 32px;
+}
+.metric-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 20px;
+}
+.metric-card-name {
+  font-size: 14px; font-weight: 700; color: var(--white);
+  margin-bottom: 6px;
+}
+.metric-card-def {
+  font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.6;
+  margin-bottom: 12px;
+}
+.metric-card-row {
+  display: flex; gap: 10px;
+}
+.metric-card-baseline,
+.metric-card-target {
+  flex: 1; padding: 10px 12px; border-radius: 10px;
+}
+.metric-card-baseline {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.metric-card-target {
+  background: rgba(255,153,0,0.08);
+  border: 1px solid rgba(255,153,0,0.15);
+}
+.metric-card-bl-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 4px;
+}
+.metric-card-bl-val { font-size: 12px; color: rgba(255,255,255,0.5); }
+.metric-card-tgt-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,153,0,0.6); margin-bottom: 4px;
+}
+.metric-card-tgt-val {
+  font-size: 13px; font-weight: 700; color: var(--amz-orange);
+  font-family: var(--f-mono);
+}
+
+/* ─── BACK-TO-TOP ─────────────────────────── */
+#back-to-top {
+  position: fixed; bottom: 24px; right: 24px; z-index: 150;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--amz-navy); border: 1px solid rgba(255,153,0,0.3);
+  color: var(--amz-orange); font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+#back-to-top.visible { opacity: 1; pointer-events: all; }
+#back-to-top:hover { transform: translateY(-3px); }
+
+/* ─── HAMBURGER + DRAWER ─────────────────── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  cursor: pointer; padding: 0;
+}
+.nav-hamburger span {
+  display: block; width: 16px; height: 1.5px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.nav-drawer {
+  display: none;
+  position: fixed; top: 52px; left: 0; right: 0;
+  background: rgba(19,25,33,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,153,0,0.15);
+  z-index: 190;
+  flex-direction: column;
+  padding: 8px 0 16px;
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.nav-drawer.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+.nav-drawer a {
+  display: block;
+  padding: 14px 24px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-drawer a:last-child { border-bottom: none; }
+.nav-drawer a:hover { color: var(--amz-orange); background: rgba(255,153,0,0.05); }
+
+.nav-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 185;
+  background: rgba(0,0,0,0.4);
+}
+.nav-overlay.open { display: block; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE SYSTEM
+   Breakpoints:
+   - Mobile:            ≤ 480px
+   - Tablet portrait:   481px – 768px
+   - Tablet landscape:  769px – 1024px
+   - Desktop:           ≥ 1025px  (base styles above)
+═══════════════════════════════════════════ */
+
+/* ── TABLET LANDSCAPE  769–1024px ── */
+@media (max-width: 1024px) {
+  /* Nav */
+  nav { padding: 0 32px; }
+  .nav-feature-name { display: none; }
+  .nav-links { gap: 18px; }
+
+  /* Hero */
+  .hero { padding: 110px 40px 80px; }
+  .hero-grid { grid-template-columns: 1fr 360px; gap: 48px; }
+  .hero-meta-row { flex-wrap: wrap; }
+  .hero-meta-item { flex: 1 1 calc(50% - 1px); }
+  .hero-meta-item:nth-child(2) { border-right: none; }
+
+  /* Phone */
+  .phone-frame { width: 290px; height: 580px; }
+
+  /* Sections */
+  .cs-section, .cs-section.full-bleed { padding: 80px 40px; }
+
+  /* Grids */
+  .stat-grid-4 { grid-template-columns: 1fr 1fr; }
+  .stat-grid-3 { grid-template-columns: 1fr 1fr; }
+  .stat-grid-2 { grid-template-columns: 1fr 1fr; }
+
+  /* Tables */
+  .process-row { grid-template-columns: 140px 1fr 1fr; }
+  .metrics-row { grid-template-columns: 160px 1fr 120px 120px; }
+
+  /* System flow stays row but smaller */
+  .flow-node { padding: 18px 12px; }
+  .flow-items li { font-size: 10px; padding: 2px 6px; }
+
+  /* Impact */
+  .impact-hero { padding: 36px; gap: 32px; }
+  .impact-big { font-size: 64px; }
+
+  /* Interaction */
+  .interaction-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Recruiter */
+  .recruiter-section { padding: 80px 40px; }
+
+  /* Footer */
+  footer { padding: 40px; }
+
+  /* Hypothesis */
+  .hypothesis-box { padding: 32px 36px; }
+  .hypothesis-text { font-size: 19px; }
+
+  /* Back to top */
+  #back-to-top { bottom: 20px; right: 20px; }
+}
+
+/* ── TABLET PORTRAIT  481–768px ── */
+@media (max-width: 768px) {
+  /* Nav — hamburger style */
+  nav {
+    padding: 0 20px;
+    height: 56px;
+  }
+  .nav-feature-name { display: none; }
+  .nav-links { display: none; } /* hide links, logo + badge only */
+  .nav-hamburger { display: flex; }
+  .nav-drawer { display: flex; top: 56px; }
+  .nav-badge { font-size: 9px; padding: 3px 10px; }
+  .nav-amz-logo { font-size: 16px; }
+
+  /* Hero */
+  .hero { padding: 90px 24px 64px; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-title { font-size: clamp(48px, 10vw, 68px); letter-spacing: -2px; }
+  .hero-subtitle { font-size: 17px; }
+  .hero-eyebrow-text { font-size: 10px; }
+
+  /* Meta row — 2×2 grid */
+  .hero-meta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 14px;
+  }
+  .hero-meta-item { padding: 16px 18px; }
+  .hero-meta-item:nth-child(2) { border-right: 1px solid rgba(255,255,255,0.08); }
+  .hero-meta-item:nth-child(1),
+  .hero-meta-item:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  /* Phone — centered, full width contained */
+  .phone-frame {
+    width: min(300px, 84vw);
+    height: 580px;
+    margin: 0 auto;
+  }
+  .phone-tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .phone-tab { font-size: 11px; padding: 7px 14px; }
+
+  /* Sections */
+  .cs-section, .cs-section.full-bleed {
+    padding: 64px 20px;
+  }
+  .cs-h2 { font-size: clamp(28px, 6vw, 40px); letter-spacing: -1px; }
+  .cs-body { font-size: 14px; }
+
+  /* Stat grids */
+  .stat-grid-2,
+  .stat-grid-3,
+  .stat-grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .stat-card { padding: 20px 16px; }
+  .stat-number { font-size: 36px; }
+
+  /* Two-col → single */
+  .two-col { grid-template-columns: 1fr; gap: 28px; }
+
+  /* Decision grid → single */
+  .decision-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  /* System flow → vertical */
+  .system-flow {
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  .flow-node {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    display: flex; gap: 16px; align-items: flex-start;
+    text-align: left;
+  }
+  .flow-node:last-child { border-bottom: none; }
+  .flow-icon { font-size: 24px; margin-bottom: 0; flex-shrink: 0; }
+  .flow-items { flex-direction: row; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .flow-items li { font-size: 10px; }
+  .flow-arrow { display: none; }
+  .flow-node-inner { flex: 1; }
+
+  /* Process table → stacked */
+  .process-table { border-radius: 16px; }
+  .process-row { grid-template-columns: 1fr; }
+  .process-row.header { display: none; }
+  .process-cell { border-right: none; border-bottom: 1px solid var(--border); padding: 14px 16px; }
+  .process-cell:last-child { border-bottom: none; }
+
+  /* Metrics table → 2-col */
+  .metrics-table { border-radius: 16px; }
+  .metrics-row { grid-template-columns: 1fr 1fr; }
+  .metrics-row.header { display: none; }
+  .metrics-cell { padding: 12px 14px; font-size: 12px; }
+
+  /* Microcopy */
+  .micro-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 18px;
+  }
+  .micro-tone { width: fit-content; }
+
+  /* Interaction */
+  .interaction-grid { grid-template-columns: 1fr; gap: 12px; }
+  .int-card { padding: 20px 18px; }
+
+  /* Impact */
+  .impact-hero {
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 24px;
+    gap: 28px;
+    border-radius: 20px;
+  }
+  .impact-big { font-size: 52px; letter-spacing: -2px; }
+  .impact-hero > div:last-child { grid-column: 1 / -1; }
+
+  /* Metrics: switch to card layout on tablet portrait */
+  .metrics-table { display: none; }
+  .metrics-card-list { display: flex; }
+
+  /* Back to top */
+  #back-to-top { width: 40px; height: 40px; font-size: 16px; bottom: 16px; right: 16px; }
+
+  /* Design system tokens stacked */
+  .token-list { gap: 6px; }
+  .token-name { font-size: 11px; }
+
+  /* Impact — 2-col + full-width 3rd on tablet */
+  .impact-hero {
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 24px;
+    gap: 28px;
+    border-radius: 20px;
+  }
+  .impact-big { font-size: 52px; letter-spacing: -2px; }
+  .impact-hero > div:last-child { grid-column: 1 / -1; }
+
+  /* Hypothesis */
+  .hypothesis-box { padding: 24px 20px; border-radius: 18px; }
+  .hypothesis-text { font-size: 17px; }
+  .hypothesis-parts { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Quote */
+  .quote-block { padding: 20px 22px; }
+  .quote-text { font-size: 17px; }
+
+  /* Recruiter */
+  .recruiter-section { padding: 64px 20px; }
+  .rp-text { font-size: 14px; }
+
+  /* Footer */
+  footer {
+    padding: 28px 20px;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+/* ── MOBILE  ≤ 480px ── */
+@media (max-width: 480px) {
+  /* Nav */
+  nav { height: 52px; padding: 0 16px; }
+  .nav-amz-logo { font-size: 15px; }
+  .nav-badge { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-drawer { top: 52px; }
+
+  /* Hero */
+  .hero { padding: 76px 16px 52px; }
+  .hero-title { font-size: clamp(40px, 12vw, 56px); letter-spacing: -1.5px; }
+  .hero-subtitle { font-size: 15px; margin-bottom: 28px; }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-eyebrow-text { font-size: 9px; letter-spacing: 0.1em; }
+
+  /* Meta row — full-width single column on very small screens */
+  .hero-meta-row {
+    grid-template-columns: 1fr 1fr;
+    border-radius: 12px;
+  }
+  .hero-meta-item { padding: 12px 14px; }
+  .hero-meta-label { font-size: 9px; }
+  .hero-meta-value { font-size: 12px; }
+
+  /* Phone */
+  .phone-frame {
+    width: min(280px, 90vw);
+    height: 540px;
+    border-radius: 36px;
+  }
+  .phone-tabs {
+    gap: 5px;
+    padding: 0 4px;
+  }
+  .phone-tab {
+    font-size: 10px;
+    padding: 6px 10px;
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Sections */
+  .cs-section, .cs-section.full-bleed { padding: 52px 16px; }
+  .cs-label { font-size: 10px; margin-bottom: 28px; }
+  .cs-num { width: 24px; height: 24px; font-size: 10px; }
+  .cs-h2 { font-size: clamp(24px, 7.5vw, 34px); letter-spacing: -0.8px; margin-bottom: 14px; }
+  .cs-body { font-size: 13px; margin-bottom: 28px; }
+
+  /* Stat grids → single column */
+  .stat-grid-2,
+  .stat-grid-3,
+  .stat-grid-4 { grid-template-columns: 1fr; gap: 10px; }
+  .stat-card { padding: 20px 18px; border-radius: 16px; }
+  .stat-number { font-size: 40px; }
+  .stat-label { font-size: 10px; }
+  .stat-desc { font-size: 12px; }
+
+  /* Hero stat numbers that are text-based (like "Peak-End") */
+  .stat-card .stat-number[style*="font-size"] { font-size: 28px !important; }
+
+  /* Process table */
+  .process-stage { font-size: 12px; }
+  .process-cell { font-size: 12px; padding: 12px 14px; }
+
+  /* Metrics */
+  .metrics-row { grid-template-columns: 1fr; }
+  .metrics-cell { font-size: 12px; padding: 10px 14px; }
+
+  /* System flow */
+  .flow-title { font-size: 13px; }
+
+  /* Microcopy */
+  .microcopy-grid { gap: 10px; }
+  .micro-item { padding: 14px 16px; border-radius: 12px; }
+  .micro-context { font-size: 10px; }
+  .micro-copy { font-size: 13px; }
+
+  /* Impact */
+  .impact-hero {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    gap: 24px;
+    border-radius: 16px;
+  }
+  .impact-big { font-size: 56px; letter-spacing: -3px; }
+  .impact-hero > div:last-child { grid-column: auto; }
+
+  /* Interaction grid */
+  .interaction-grid { gap: 10px; }
+  .int-card { padding: 18px 16px; border-radius: 14px; }
+  .int-icon { font-size: 22px; }
+  .int-title { font-size: 13px; }
+  .int-desc { font-size: 12px; }
+
+  /* Hypothesis */
+  .hypothesis-box { padding: 20px 18px; border-radius: 16px; }
+  .hypothesis-label { font-size: 9px; }
+  .hypothesis-text { font-size: 15px; line-height: 1.6; }
+  .hyp-part { padding: 12px 14px; }
+  .hyp-part-val { font-size: 12px; }
+
+  /* Quote */
+  .quote-block { padding: 18px 18px; border-radius: 0 12px 12px 0; }
+  .quote-text { font-size: 15px; }
+  .quote-source { font-size: 11px; }
+
+  /* Decision cards */
+  .decision-card { padding: 20px 18px; border-radius: 16px; }
+  .decision-title { font-size: 14px; }
+  .decision-reason { font-size: 12px; }
+
+  /* Recruiter */
+  .recruiter-section { padding: 52px 16px; }
+  .recruiter-title { letter-spacing: -1px; }
+  .recruiter-point { padding: 16px 18px; gap: 12px; border-radius: 12px; }
+  .rp-icon { font-size: 20px; }
+  .rp-text { font-size: 13px; }
+  .recruiter-byline { font-size: 11px; }
+
+  /* Footer */
+  footer { padding: 24px 16px; gap: 8px; }
+  .footer-logo { font-size: 15px; }
+  .footer-note { font-size: 11px; }
+
+  /* Metrics cards already shown from 768px breakpoint */
+  .metrics-table { display: none; }
+  .metrics-card-list { display: flex; }
+  .metric-card { padding: 16px; border-radius: 14px; }
+  .metric-card-name { font-size: 13px; }
+
+  /* Impact */
+  .impact-hero {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    gap: 24px;
+    border-radius: 16px;
+  }
+  .impact-big { font-size: 56px; letter-spacing: -3px; }
+  .impact-hero > div:last-child { grid-column: auto; }
+
+  /* Interaction grid */
+  .interaction-grid { gap: 10px; }
+  .int-card { padding: 18px 16px; border-radius: 14px; }
+  .int-icon { font-size: 22px; }
+  .int-title { font-size: 13px; }
+  .int-desc { font-size: 12px; }
+
+  /* Hypothesis */
+  .hypothesis-box { padding: 20px 18px; border-radius: 16px; }
+  .hypothesis-label { font-size: 9px; }
+  .hypothesis-text { font-size: 15px; line-height: 1.6; }
+  .hyp-part { padding: 12px 14px; }
+  .hyp-part-val { font-size: 12px; }
+
+  /* Quote */
+  .quote-block { padding: 18px 18px; border-radius: 0 12px 12px 0; }
+  .quote-text { font-size: 15px; }
+  .quote-source { font-size: 11px; }
+
+  /* Decision cards */
+  .decision-card { padding: 20px 18px; border-radius: 16px; }
+  .decision-title { font-size: 14px; }
+  .decision-reason { font-size: 12px; }
+
+  /* Recruiter */
+  .recruiter-section { padding: 52px 16px; }
+  .recruiter-title { letter-spacing: -1px; }
+  .recruiter-point { padding: 16px 18px; gap: 12px; border-radius: 12px; }
+  .rp-icon { font-size: 20px; }
+  .rp-text { font-size: 13px; }
+  .recruiter-byline { font-size: 11px; }
+
+  /* Footer */
+  footer { padding: 24px 16px; gap: 8px; }
+  .footer-logo { font-size: 15px; }
+  .footer-note { font-size: 11px; }
+
+  /* Token list */
+  .token-row { padding: 8px 12px; }
+  .token-swatch { width: 24px; height: 24px; border-radius: 6px; }
+  .token-name { font-size: 11px; }
+  .token-desc { font-size: 10px; }
+
+  /* Spacing scale — hide labels that get cramped */
+  .spacing-val { font-size: 8px; }
+
+  /* Phone screen inner elements scale down */
+  .pay-amount { font-size: 24px; }
+  .pay-merchant { font-size: 14px; }
+  .alert-message { font-size: 12px; }
+  .ins-total-amount { font-size: 24px; }
+  .ins-budget-pct { font-size: 18px; }
+
+  /* Back to top smaller on mobile */
+  #back-to-top { width: 38px; height: 38px; font-size: 14px; bottom: 14px; right: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-amz-logo">amazon<span>pay</span></div>
+    <div class="nav-feature-name">Spend Smart Assist — UX Case Study</div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#ui">UI Design</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="nav-badge">Portfolio</div>
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <a href="#problem" onclick="closeNav()">Problem</a>
+  <a href="#research" onclick="closeNav()">Research</a>
+  <a href="#solution" onclick="closeNav()">Solution</a>
+  <a href="#ui" onclick="closeNav()">UI Design</a>
+  <a href="#outcomes" onclick="closeNav()">Outcomes</a>
+</div>
+<div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <div class="hero-eyebrow-text">Amazon Pay Wallet · India · Feature Enhancement</div>
+      </div>
+      <h1 class="hero-title">Spend<br><em>Smart</em><br>Assist</h1>
+      <p class="hero-subtitle">Real-time spending awareness, delivered at the exact moment it matters—without slowing down a single payment.</p>
+      <div class="hero-meta-row">
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Role</div>
+          <div class="hero-meta-value">Senior UX Designer</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Platform</div>
+          <div class="hero-meta-value">Amazon Pay · India</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Scope</div>
+          <div class="hero-meta-value">Feature Enhancement</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Timeline</div>
+          <div class="hero-meta-value">12 Weeks</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHONE + TABS -->
+    <div>
+      <div class="phone-frame" id="mainPhone">
+        <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+        <div class="phone-screen">
+
+          <!-- SCREEN 1: Payment Success -->
+          <div class="screen-payment active" id="screen1">
+            <div class="pay-status-bar">
+              <span>9:41</span><span>●●● ▲ 📶 🔋</span>
+            </div>
+            <div class="pay-success-sheet">
+              <div class="pay-success-header">
+                <div class="pay-success-icon">✅</div>
+                <div class="pay-merchant">Swiggy</div>
+                <div class="pay-amount">₹450</div>
+                <div class="pay-status-text">Payment Successful</div>
+              </div>
+              <div>
+                <div class="pay-detail-row">
+                  <span class="pay-detail-label">Paid to</span>
+                  <span class="pay-detail-value">Swiggy Food Orders</span>
+                </div>
+                <div class="pay-detail-row">
+                  <span class="pay-detail-label">From</span>
+                  <span class="pay-detail-value">Amazon Pay Balance</span>
+                </div>
+                <div class="pay-detail-row">
+                  <span class="pay-detail-label">Time</span>
+                  <span class="pay-detail-value">Today, 9:41 AM</span>
+                </div>
+                <div class="pay-detail-row">
+                  <span class="pay-detail-label">Txn ID</span>
+                  <span class="pay-detail-value" style="font-family:var(--f-mono);font-size:11px;">APY2401190934</span>
+                </div>
+              </div>
+
+              <!-- THE SMART ALERT -->
+              <div class="smart-alert-card">
+                <div class="alert-top-row">
+                  <span class="alert-icon">💡</span>
+                  <span class="alert-label">Spend Smart</span>
+                  <button class="alert-dismiss" onclick="this.closest('.smart-alert-card').style.display='none'">×</button>
+                </div>
+                <div class="alert-message">You've spent 75% of your ₹2,000 food budget this week</div>
+                <div class="alert-progress-wrap">
+                  <div class="alert-progress-fill"></div>
+                </div>
+                <div class="alert-meta-row">
+                  <span class="alert-meta-text">₹500 remaining · 4 days left</span>
+                  <button class="alert-cta" onclick="showScreen(2)">See insights →</button>
+                </div>
+              </div>
+
+              <button class="pay-home-btn">Back to Home</button>
+            </div>
+          </div>
+
+          <!-- SCREEN 2: Insights -->
+          <div class="screen-insights" id="screen2">
+            <div class="ins-header">
+              <div class="ins-back-row" onclick="showScreen(1)">← <span>Back</span></div>
+              <div class="ins-title">Your Spending</div>
+              <div class="ins-subtitle">Week of Jan 15 – 21</div>
+            </div>
+            <div class="ins-body">
+              <div class="ins-period-tabs">
+                <div class="ins-tab active">This Week</div>
+                <div class="ins-tab">This Month</div>
+                <div class="ins-tab">Last Month</div>
+              </div>
+              <div class="ins-total-card">
+                <div>
+                  <div class="ins-total-label">Total Spent</div>
+                  <div class="ins-total-amount">₹3,840</div>
+                </div>
+                <div class="ins-budget-right">
+                  <div class="ins-budget-label">of ₹6,000 budget</div>
+                  <div class="ins-budget-pct">64%</div>
+                </div>
+              </div>
+              <div class="ins-cat-section-title">By Category</div>
+              <div class="ins-cat-row">
+                <div class="ins-cat-item">
+                  <div class="ins-cat-top">
+                    <div class="ins-cat-left">
+                      <span class="ins-cat-emoji">🍔</span>
+                      <div>
+                        <div class="ins-cat-name">Food & Dining</div>
+                        <div class="ins-cat-txns">8 transactions</div>
+                      </div>
+                    </div>
+                    <div class="ins-cat-right">
+                      <div class="ins-cat-amount">₹1,500</div>
+                      <div class="ins-cat-pct-text">75% of budget</div>
+                    </div>
+                  </div>
+                  <div class="ins-cat-bar-wrap"><div class="ins-cat-bar bar-orange" style="width:75%"></div></div>
+                </div>
+                <div class="ins-cat-item">
+                  <div class="ins-cat-top">
+                    <div class="ins-cat-left">
+                      <span class="ins-cat-emoji">🛒</span>
+                      <div>
+                        <div class="ins-cat-name">Groceries</div>
+                        <div class="ins-cat-txns">3 transactions</div>
+                      </div>
+                    </div>
+                    <div class="ins-cat-right">
+                      <div class="ins-cat-amount">₹1,200</div>
+                      <div class="ins-cat-pct-text">48% of budget</div>
+                    </div>
+                  </div>
+                  <div class="ins-cat-bar-wrap"><div class="ins-cat-bar bar-teal" style="width:48%"></div></div>
+                </div>
+                <div class="ins-cat-item">
+                  <div class="ins-cat-top">
+                    <div class="ins-cat-left">
+                      <span class="ins-cat-emoji">🚗</span>
+                      <div>
+                        <div class="ins-cat-name">Transport</div>
+                        <div class="ins-cat-txns">12 transactions</div>
+                      </div>
+                    </div>
+                    <div class="ins-cat-right">
+                      <div class="ins-cat-amount">₹840</div>
+                      <div class="ins-cat-pct-text">84% of budget</div>
+                    </div>
+                  </div>
+                  <div class="ins-cat-bar-wrap"><div class="ins-cat-bar bar-red" style="width:84%"></div></div>
+                </div>
+              </div>
+              <div class="ins-suggestion-card">
+                <div class="ins-sug-top">
+                  <span>🎯</span>
+                  <span class="ins-sug-label">Smart Suggestion</span>
+                </div>
+                <div class="ins-sug-text">Order once more this week to stay on track. At this pace, you'll hit your food budget by Thursday.</div>
+                <span class="ins-sug-action" onclick="showScreen(3)">Adjust my budget →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 3: Settings -->
+          <div class="screen-settings" id="screen3">
+            <div class="set-header">
+              <div class="ins-back-row" onclick="showScreen(2)" style="margin-bottom:4px;">← Back</div>
+              <div class="set-title">Smart Assist Settings</div>
+              <div class="set-sub">Customize your spending awareness</div>
+            </div>
+            <div class="set-body">
+              <div class="set-section-label">Alerts</div>
+              <div class="set-card">
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#FFF3E0">💡</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Spend Smart Alerts</div>
+                    <div class="set-row-sub">Show insights after payments</div>
+                  </div>
+                  <button class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#E0F2F1">⚠️</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Budget Warnings</div>
+                    <div class="set-row-sub">Alert at 75% and 90% usage</div>
+                  </div>
+                  <button class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#EDE9FE">📊</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Weekly Summary</div>
+                    <div class="set-row-sub">Every Sunday at 8 PM</div>
+                  </div>
+                  <button class="toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button>
+                </div>
+              </div>
+              <div class="set-section-label">Category Budgets</div>
+              <div class="set-card">
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#FFF3E0">🍔</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Food & Dining</div>
+                    <div class="set-row-sub">Weekly budget</div>
+                  </div>
+                  <div class="set-budget-input">
+                    <span style="font-size:14px;color:var(--muted)">₹</span>
+                    <input class="set-budget-val" type="text" value="2,000" />
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#E0F2F1">🛒</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Groceries</div>
+                    <div class="set-row-sub">Weekly budget</div>
+                  </div>
+                  <div class="set-budget-input">
+                    <span style="font-size:14px;color:var(--muted)">₹</span>
+                    <input class="set-budget-val" type="text" value="2,500" />
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#F0FDF4">🚗</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Transport</div>
+                    <div class="set-row-sub">Weekly budget</div>
+                  </div>
+                  <div class="set-budget-input">
+                    <span style="font-size:14px;color:var(--muted)">₹</span>
+                    <input class="set-budget-val" type="text" value="1,000" />
+                  </div>
+                </div>
+              </div>
+              <div class="set-section-label">Privacy</div>
+              <div class="set-card">
+                <div class="set-row">
+                  <div class="set-row-icon" style="background:#F3F4F6">🔒</div>
+                  <div class="set-row-content">
+                    <div class="set-row-title">Data stays on-device</div>
+                    <div class="set-row-sub">Spending patterns never shared</div>
+                  </div>
+                  <span style="font-size:11px;color:var(--success);font-weight:700">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /phone-screen -->
+      </div><!-- /phone-frame -->
+
+      <div class="phone-tabs">
+        <div class="phone-tab active" onclick="showScreen(1);setTab(this)">Screen 1 · Payment</div>
+        <div class="phone-tab" onclick="showScreen(2);setTab(this)">Screen 2 · Insights</div>
+        <div class="phone-tab" onclick="showScreen(3);setTab(this)">Screen 3 · Settings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: CONTEXT -->
+<div style="max-width:1200px;margin:0 auto;">
+
+<section class="cs-section fade-up" id="context">
+  <div class="cs-label"><span class="cs-num">01</span> Context</div>
+  <h2 class="cs-h2">Amazon Pay in India is a <em>payments rail</em>—not yet a financial companion.</h2>
+  <p class="cs-body">Amazon Pay Wallet processes millions of daily transactions across food delivery, groceries, transport, and utility payments in India. The product is fast, reliable, and trusted. But the user's relationship with it ends the moment the "Success" screen appears. Users receive zero financial context—no awareness, no reflection, no guidance. They know they paid. They don't know if they should have.</p>
+  <p class="cs-body">This isn't a failure of payment infrastructure. It's a failure of the post-transaction experience.</p>
+
+  <div class="stat-grid stat-grid-4 fade-up">
+    <div class="stat-card">
+      <div class="stat-number num-orange">180M+</div>
+      <div class="stat-label">Registered Users</div>
+      <div class="stat-desc">Amazon Pay India's active user base, making it one of the largest digital wallets in the country.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number num-orange">₹5.8T</div>
+      <div class="stat-label">Annual UPI Volume</div>
+      <div class="stat-desc">India's UPI ecosystem processes scale, giving Amazon Pay a massive behavioral data foundation.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number num-orange">4.3×</div>
+      <div class="stat-label">Monthly Txn Frequency</div>
+      <div class="stat-desc">Average active user transacts 4+ times/month. Repeat context means insight can compound over time.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number num-orange">0</div>
+      <div class="stat-label">Post-Txn Insights</div>
+      <div class="stat-desc">Currently, zero spending context surfaces after a successful payment. That's the design gap.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: PROBLEM -->
+<section class="cs-section fade-up" id="problem">
+  <div class="cs-label"><span class="cs-num">02</span> The Problem</div>
+  <h2 class="cs-h2">Surface problem: no insights. Root cause: <em>a missing moment</em>.</h2>
+
+  <div class="two-col">
+    <div>
+      <p class="cs-body">The surface problem is obvious—Amazon Pay shows no spending context. But the root cause is subtler: there's a high-attention, low-friction window after every payment that's currently wasted.</p>
+      <p class="cs-body">Post-transaction, users are in a natural state of reflection. They just spent money. Cognitive attention peaks. This is the exact moment to deliver awareness—not 24 hours later in a notification, not buried in a settings dashboard, but right now, in context, instantly.</p>
+      <p class="cs-body">Amazon Pay's competitors (PhonePe, Paytm, CRED) have begun capturing this moment. Amazon has the data advantage. It lacks the UX layer to express it.</p>
+    </div>
+    <div>
+      <div class="quote-block">
+        <div class="quote-text">"I only realize I've overspent on food when I check my bank statement at the end of the month. By then it's too late to do anything."</div>
+        <div class="quote-source">— Simulated user insight, 27-year-old urban professional, Bangalore</div>
+      </div>
+      <div class="quote-block" style="margin-top:16px;background:#EEF2FF;border-color:#A5B4FC;">
+        <div class="quote-text" style="color:var(--ink)">"I use Amazon Pay for everything but I never know where I actually stand until I feel the pinch."</div>
+        <div class="quote-source">— Simulated user insight, 31-year-old salaried user, Mumbai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /max-width -->
+
+<!-- SECTION: RESEARCH - DARK -->
+<div style="background:var(--amz-navy)">
+<section class="cs-section fade-up" id="research" style="max-width:1200px;margin:0 auto;border-top:none;">
+  <div class="cs-label light"><span class="cs-num light">03</span> Research & Behavioral Insights</div>
+  <h2 class="cs-h2 light">Behavior doesn't lie. The data showed us exactly <em>when</em> to show up.</h2>
+  <p class="cs-body light">Three behavioral psychology frameworks shaped the feature design—not as decoration, but as structural inputs to timing, copy, and placement decisions.</p>
+
+  <div class="stat-grid stat-grid-3 fade-up">
+    <div class="stat-card dark-card">
+      <div class="stat-number num-orange">Peak-End</div>
+      <div class="stat-label light">Kahneman's Rule</div>
+      <div class="stat-desc light">Users remember experiences by their most intense moment and their end. Post-payment is the end. Delivering insight here shapes how users feel about the entire transaction—and the app.</div>
+    </div>
+    <div class="stat-card dark-card">
+      <div class="stat-number num-orange">Loss<br>Aversion</div>
+      <div class="stat-label light">Tversky & Kahneman</div>
+      <div class="stat-desc light">Users respond more strongly to "you've used 75% of your budget" than "you have 25% remaining." Framing as remaining resource triggers stronger behavioral response than progress framing.</div>
+    </div>
+    <div class="stat-card dark-card">
+      <div class="stat-number num-orange">If-Then</div>
+      <div class="stat-label light">Implementation Intention</div>
+      <div class="stat-desc light">Users who receive a concrete situation-action prompt ("if you order food 2 more times this week, you'll exceed budget") are 2–3× more likely to self-regulate than those receiving generic alerts.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px">
+    <div class="cs-label light" style="margin-bottom:24px;"><span class="cs-num light">→</span> Competitive Gap Analysis</div>
+    <div class="process-table fade-up" style="border-color:rgba(255,255,255,0.08)">
+      <div class="process-row header">
+        <div class="process-cell">Player</div>
+        <div class="process-cell">Post-Txn Insight</div>
+        <div class="process-cell">Amazon Pay Gap</div>
+      </div>
+      <div class="process-row" style="background:rgba(255,255,255,0.02)">
+        <div class="process-cell"><strong style="color:#5AC8FA">PhonePe</strong></div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">Monthly spend summary in-app. No real-time post-transaction nudge.</div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">Amazon has superior transaction frequency data—can do this contextually, not just in summaries.</div>
+      </div>
+      <div class="process-row" style="background:rgba(255,255,255,0.02)">
+        <div class="process-cell"><strong style="color:#5AC8FA">CRED</strong></div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">Strong category insights, but only for credit card users. Not real-time.</div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">Amazon Pay spans UPI + wallet + credit = broader data surface.</div>
+      </div>
+      <div class="process-row" style="background:rgba(255,255,255,0.02)">
+        <div class="process-cell"><strong style="color:#5AC8FA">Paytm</strong></div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">Cashback-heavy UX. Minimal spending awareness. Distraction over reflection.</div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">Amazon doesn't need to compete on cashback—can lead on trust and utility.</div>
+      </div>
+      <div class="process-row" style="background:rgba(255,255,255,0.02)">
+        <div class="process-cell"><strong style="color:var(--amz-orange)">Amazon Pay</strong></div>
+        <div class="process-cell" style="color:rgba(255,255,255,0.6)">No post-transaction context. Successful payment → dead end.</div>
+        <div class="process-cell" style="color:var(--amz-orange);font-weight:700">This is the gap. Spend Smart Assist fills it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;">
+
+<!-- SECTION: OPPORTUNITY + HYPOTHESIS -->
+<section class="cs-section fade-up">
+  <div class="cs-label"><span class="cs-num">04</span> Opportunity Framing</div>
+  <h2 class="cs-h2">The post-payment screen is <em>the most underused real estate</em> in Indian fintech.</h2>
+  <p class="cs-body">Every payment creates a natural pause. Users see "Payment Successful" and have nowhere to go. Attention is high, emotional context is fresh, and the screen has spare vertical space below the receipt. This 8–12 second window—currently empty—is where Spend Smart Assist lives.</p>
+  <p class="cs-body">The opportunity isn't to build a budgeting app. It's to deliver one useful, contextual signal at exactly the right moment. Small input. Large behavioral impact.</p>
+
+  <div class="hypothesis-box fade-up">
+    <div class="hypothesis-label">Hypothesis — Testable and Measurable</div>
+    <div class="hypothesis-text">"If we surface a category-specific spending insight within 1 second of payment confirmation, users will make more deliberate spending decisions—measurable through reduced category overspend rate and increased wallet engagement."</div>
+    <div class="hypothesis-parts">
+      <div class="hyp-part">
+        <div class="hyp-part-label">If (Trigger)</div>
+        <div class="hyp-part-val">Category-specific insight surfaces within 1s of payment success, inline on the receipt screen</div>
+      </div>
+      <div class="hyp-part">
+        <div class="hyp-part-label">Then (Behavior)</div>
+        <div class="hyp-part-val">Users make more deliberate decisions in subsequent spending within the same category</div>
+      </div>
+      <div class="hyp-part">
+        <div class="hyp-part-label">Measured by</div>
+        <div class="hyp-part-val">Overspend rate, insights tap-through rate, wallet session depth, D30 retention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: SOLUTION -->
+<section class="cs-section fade-up" id="solution">
+  <div class="cs-label"><span class="cs-num">05</span> Solution Overview</div>
+  <h2 class="cs-h2">Spend Smart Assist: <em>three screens, one philosophy.</em></h2>
+  <p class="cs-body">The solution is deliberately scoped. No new navigation. No separate app section users must discover. Three moments: an inline alert on the success screen, an opt-in insights view, and a lightweight settings panel. Every screen respects the user's primary intent—they paid, they want to leave. We add value without adding friction.</p>
+
+  <div class="system-flow fade-up">
+    <div class="flow-node">
+      <span class="flow-icon">📡</span>
+      <div class="flow-node-inner">
+      <div class="flow-title">Inputs</div>
+      <ul class="flow-items">
+        <li>Transaction amount</li>
+        <li>Merchant category</li>
+        <li>Time of payment</li>
+        <li>User-set budget</li>
+        <li>Week's spend history</li>
+      </ul>
+      </div>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-node">
+      <span class="flow-icon">⚙️</span>
+      <div class="flow-node-inner">
+      <div class="flow-title">Logic Layer</div>
+      <ul class="flow-items">
+        <li>Category matching</li>
+        <li>Budget % calculation</li>
+        <li>Threshold check (75/90%)</li>
+        <li>Tone selector</li>
+        <li>Fatigue limiter</li>
+      </ul>
+      </div>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-node">
+      <span class="flow-icon">🎛️</span>
+      <div class="flow-node-inner">
+      <div class="flow-title">Rules Engine</div>
+      <ul class="flow-items">
+        <li>Show if ≥70% used</li>
+        <li>Max 1 alert/day</li>
+        <li>Skip if UPI &lt; ₹20</li>
+        <li>Respect quiet hours</li>
+        <li>No alert on bill pay</li>
+      </ul>
+      </div>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-node">
+      <span class="flow-icon">📱</span>
+      <div class="flow-node-inner">
+      <div class="flow-title">Output</div>
+      <ul class="flow-items">
+        <li>Inline alert card</li>
+        <li>Progress bar</li>
+        <li>Contextual CTA</li>
+        <li>Insights deeplink</li>
+        <li>Dismiss option</li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: UI DESIGN -->
+<section class="cs-section fade-up" id="ui">
+  <div class="cs-label"><span class="cs-num">06</span> UI Design · Screen Breakdown</div>
+  <h2 class="cs-h2">Three screens. Each one designed to <em>earn its place</em>.</h2>
+
+  <div class="decision-grid fade-up">
+    <div style="background:var(--amz-orange-pale);border:1.5px solid rgba(255,153,0,0.3);border-radius:20px;padding:28px 24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--amz-orange);margin-bottom:12px;">Screen 1 — Payment Success + Smart Alert</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px;">Design Philosophy: Additive, not interruptive</div>
+      <ul style="font-size:13px;color:var(--ink-soft);line-height:1.9;padding-left:16px;">
+        <li>Payment confirmation is the primary content — never obscured</li>
+        <li>Alert card slides up <em>below</em> the receipt, 800ms post-load</li>
+        <li>Orange accent signals Amazon Pay brand continuity</li>
+        <li>Progress bar animates from 0% — creates a moment of comprehension</li>
+        <li>One CTA only: "See insights →" — no competing actions</li>
+        <li>Dismiss (×) always present — user control is non-negotiable</li>
+      </ul>
+    </div>
+    <div style="background:#E0F2F1;border:1.5px solid rgba(0,137,123,0.25);border-radius:20px;padding:28px 24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--amz-teal);margin-bottom:12px;">Screen 2 — Expanded Insights</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px;">Design Philosophy: Clarity over completeness</div>
+      <ul style="font-size:13px;color:var(--ink-soft);line-height:1.9;padding-left:16px;">
+        <li>Weekly context at top — single number framing (total spend vs budget)</li>
+        <li>Category bars use color semantics: orange = warning, red = critical, teal = healthy</li>
+        <li>Transaction count shown per category — builds mental model of frequency, not just amount</li>
+        <li>Suggestion card: one actionable insight in plain language</li>
+        <li>Period tabs allow temporal navigation without leaving context</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 24px;" class="fade-up">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Screen 3 — Settings / Control</div>
+    <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px;">Design Philosophy: Control builds trust — don't hide it</div>
+    <div class="two-col" style="gap:32px;">
+      <ul style="font-size:13px;color:var(--ink-soft);line-height:1.9;padding-left:16px;">
+        <li>Master toggle kills all alerts instantly — no friction to opt out</li>
+        <li>Per-category budget inputs are inline — no modal, no separate flow</li>
+        <li>Privacy row is persistent and non-dismissible — on-device data message is structural trust signal</li>
+      </ul>
+      <ul style="font-size:13px;color:var(--ink-soft);line-height:1.9;padding-left:16px;">
+        <li>Weekly Summary toggle is OFF by default — earns trust through opt-in, not opt-out</li>
+        <li>Settings accessible from both the alert card and the insights screen — no dead ends</li>
+        <li>Budget values editable inline without a keyboard-heavy modal flow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: MICROCOPY -->
+<section class="cs-section fade-up" id="microcopy">
+  <div class="cs-label"><span class="cs-num">07</span> Microcopy</div>
+  <h2 class="cs-h2">Words that <em>assist, not alarm.</em></h2>
+  <p class="cs-body">Every alert follows a three-part structure: what happened → what it means → what you can do. Tone is assistive, never judgmental. The user made a valid payment. We're here to inform, not scold.</p>
+
+  <div class="microcopy-grid fade-up">
+    <div class="micro-item">
+      <div class="micro-context">75% Used</div>
+      <div class="micro-copy">You've spent <strong>75% of your ₹2,000 food budget</strong> this week. ₹500 remaining across 4 days.</div>
+      <div class="micro-tone">Informative</div>
+    </div>
+    <div class="micro-item">
+      <div class="micro-context">90% Used</div>
+      <div class="micro-copy">Almost at your food limit — <strong>₹200 left for the week.</strong> You might want to plan your next order.</div>
+      <div class="micro-tone">Gentle nudge</div>
+    </div>
+    <div class="micro-item">
+      <div class="micro-context">Exceeded</div>
+      <div class="micro-copy">You've gone <strong>₹180 over your food budget</strong> this week. Happens sometimes — want to adjust it?</div>
+      <div class="micro-tone">Non-judgmental</div>
+    </div>
+    <div class="micro-item">
+      <div class="micro-context">Doing well</div>
+      <div class="micro-copy">Only <strong>40% of your food budget used</strong> — you're well on track for the week. Keep it up.</div>
+      <div class="micro-tone">Positive</div>
+    </div>
+    <div class="micro-item">
+      <div class="micro-context">Suggestion</div>
+      <div class="micro-copy">At this pace, your food budget runs out by Thursday. <strong>One fewer order</strong> keeps you in the clear.</div>
+      <div class="micro-tone">Specific action</div>
+    </div>
+    <div class="micro-item">
+      <div class="micro-context">CTA Labels</div>
+      <div class="micro-copy"><strong>See insights →</strong> · <strong>Adjust my budget →</strong> · <strong>Got it</strong> · <strong>Remind me later</strong></div>
+      <div class="micro-tone">Action-forward</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: INTERACTION -->
+<section class="cs-section fade-up" id="interactions">
+  <div class="cs-label"><span class="cs-num">08</span> Interaction Design</div>
+  <h2 class="cs-h2">Timing is the <em>most critical UX decision</em> in this feature.</h2>
+
+  <div class="interaction-grid fade-up">
+    <div class="int-card">
+      <span class="int-icon">⏱️</span>
+      <div class="int-title">When the alert appears</div>
+      <div class="int-desc">800ms after the success animation completes. Not during payment — never. Not before the user has seen the "Paid" confirmation. The delay creates a clear sequence: success → awareness.</div>
+      <span class="int-spec">delay: 800ms</span>
+    </div>
+    <div class="int-card">
+      <span class="int-icon">🎞️</span>
+      <div class="int-title">Animation style</div>
+      <div class="int-desc">Card slides up from below the receipt fold with a slight spring overshoot. Progress bar animates from 0% to actual value over 600ms — the fill motion directs the eye and creates comprehension before reading.</div>
+      <span class="int-spec">spring · ease-out-back</span>
+    </div>
+    <div class="int-card">
+      <span class="int-icon">👆</span>
+      <div class="int-title">Dismiss behavior</div>
+      <div class="int-desc">Tap × to collapse the card — accordion collapse, not slide away. Doesn't remove from screen entirely so users can re-expand. Dismissed state persists only for this session, not permanently.</div>
+      <span class="int-spec">accordion · 200ms</span>
+    </div>
+    <div class="int-card">
+      <span class="int-icon">⚡</span>
+      <div class="int-title">Edge case: no budget set</div>
+      <div class="int-desc">If user hasn't set a budget, show spend pattern instead: "You've spent ₹3,200 on food this month — up 18% from last month." No budget needed. Still useful.</div>
+      <span class="int-spec">pattern mode fallback</span>
+    </div>
+    <div class="int-card">
+      <span class="int-icon">🤫</span>
+      <div class="int-title">Fatigue prevention</div>
+      <div class="int-desc">Max 1 Smart Alert per day, regardless of transaction frequency. Small transactions under ₹20 (recharges, small UPI) are excluded from triggering alerts to prevent noise.</div>
+      <span class="int-spec">1/day · ₹20 floor</span>
+    </div>
+    <div class="int-card">
+      <span class="int-icon">📴</span>
+      <div class="int-title">Edge case: bill payments</div>
+      <div class="int-desc">Utility bills, rent, and loan repayments are excluded — these are fixed, obligatory spends. Alerting on them would be noise, not insight. Category logic filters these automatically.</div>
+      <span class="int-spec">fixed spend filter</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: TRADE-OFFS -->
+<section class="cs-section fade-up">
+  <div class="cs-label"><span class="cs-num">09</span> Design Trade-offs</div>
+  <h2 class="cs-h2">Every choice had a <em>competing valid option.</em></h2>
+  <p class="cs-body">These are the decisions that defined the feature. Each one was chosen against a reasonable alternative—not because the alternative was wrong, but because of specific Amazon Pay constraints: conversion-first culture, feature discovery friction, and the user's primary intent at payment time.</p>
+
+  <div class="decision-grid fade-up">
+    <div class="decision-card chosen">
+      <span class="decision-badge badge-chosen">✓ Chosen</span>
+      <div class="decision-title">Inline on payment success screen</div>
+      <div class="decision-reason">Zero discovery friction. User is already there. Attention is peak. No new navigation required. This is the highest-visibility real estate in the payment flow.</div>
+    </div>
+    <div class="decision-card rejected">
+      <span class="decision-badge badge-rejected">✗ Not chosen</span>
+      <div class="decision-title">Push notification post-payment</div>
+      <div class="decision-reason">Notification permission rates in India are low (~40%). Interrupts the user after they've left. Context is already cold by then. Easily dismissed or blocked.</div>
+    </div>
+    <div class="decision-card chosen">
+      <span class="decision-badge badge-chosen">✓ Chosen</span>
+      <div class="decision-title">Category-level budgets (not total)</div>
+      <div class="decision-reason">Users don't think in total monthly spend—they think in buckets. "I spend too much on food" is a real mental model. Matching that specificity makes insights immediately actionable.</div>
+    </div>
+    <div class="decision-card rejected">
+      <span class="decision-badge badge-rejected">✗ Not chosen</span>
+      <div class="decision-title">Total monthly budget only</div>
+      <div class="decision-reason">Too abstract. Doesn't connect to the specific payment just made. Provides no category-specific behavioral lever. Low emotional relevance at the moment of transaction.</div>
+    </div>
+    <div class="decision-card chosen">
+      <span class="decision-badge badge-chosen">✓ Chosen</span>
+      <div class="decision-title">Rule-based logic (no ML required)</div>
+      <div class="decision-reason">Implementable by a small engineering team in a single sprint. Works without model training data. Transparent and auditable. Can be iterated fast. ML can be layered in V2.</div>
+    </div>
+    <div class="decision-card rejected">
+      <span class="decision-badge badge-rejected">✗ Not chosen</span>
+      <div class="decision-title">AI-powered personalized suggestions</div>
+      <div class="decision-reason">Requires significant ML infrastructure, training data, and safety reviews. Slows launch by 3–6 months. Overkill for V1—most value comes from contextual timing, not personalization depth.</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /max-width -->
+
+<!-- SECTION: METRICS - DARK -->
+<div style="background:var(--amz-navy)">
+<section class="cs-section fade-up" id="outcomes" style="max-width:1200px;margin:0 auto;border-top:none;">
+  <div class="cs-label light"><span class="cs-num light">10</span> Success Metrics</div>
+  <h2 class="cs-h2 light">Measured by <em>behavior change</em>—not just engagement.</h2>
+  <p class="cs-body light">Amazon's culture is outcome-obsessed. These metrics are chosen to reflect actual user behavior change, not vanity metrics like impressions or opens. Each metric has a clear baseline and a 90-day target.</p>
+
+  <div class="metrics-table fade-up">
+    <div class="metrics-row header">
+      <div class="metrics-cell">Metric</div>
+      <div class="metrics-cell">Definition</div>
+      <div class="metrics-cell">Baseline</div>
+      <div class="metrics-cell">90-day Target</div>
+    </div>
+    <div class="metrics-row">
+      <div class="metrics-cell"><span class="metrics-metric-name">Insight tap-through rate</span></div>
+      <div class="metrics-cell" style="color:var(--muted)">% of users who tap "See insights →" from the alert card</div>
+      <div class="metrics-cell" style="color:var(--muted)">0% (feature doesn't exist)</div>
+      <div class="metrics-cell"><span class="metrics-target">≥ 18%</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metrics-cell"><span class="metrics-metric-name">Category overspend rate</span></div>
+      <div class="metrics-cell" style="color:var(--muted)">% of budget-setting users who exceed their category budget in a given week</div>
+      <div class="metrics-cell" style="color:var(--muted)">~58% (estimated)</div>
+      <div class="metrics-cell"><span class="metrics-target">↓ to ≤ 42%</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metrics-cell"><span class="metrics-metric-name">Budget setup rate</span></div>
+      <div class="metrics-cell" style="color:var(--muted)">% of active users who complete at least one category budget setup</div>
+      <div class="metrics-cell" style="color:var(--muted)">~4%</div>
+      <div class="metrics-cell"><span class="metrics-target">≥ 22%</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metrics-cell"><span class="metrics-metric-name">D30 wallet retention</span></div>
+      <div class="metrics-cell" style="color:var(--muted)">% of users still transacting via Amazon Pay wallet 30 days after first Smart Alert</div>
+      <div class="metrics-cell" style="color:var(--muted)">Existing baseline</div>
+      <div class="metrics-cell"><span class="metrics-target">+8 pp lift</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metrics-cell"><span class="metrics-metric-name">Alert dismiss rate</span></div>
+      <div class="metrics-cell" style="color:var(--muted)">% of alerts dismissed via × within 2 seconds — proxy for relevance failure</div>
+      <div class="metrics-cell" style="color:var(--muted)">—</div>
+      <div class="metrics-cell"><span class="metrics-target">≤ 15%</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metrics-cell"><span class="metrics-metric-name">Negative feedback rate</span></div>
+      <div class="metrics-cell" style="color:var(--muted)">Users who disable Smart Assist within 7 days of first exposure</div>
+      <div class="metrics-cell" style="color:var(--muted)">—</div>
+      <div class="metrics-cell"><span class="metrics-target">≤ 8%</span></div>
+    </div>
+  </div>
+
+  <!-- Mobile card layout (shown ≤768px via CSS) -->
+  <div class="metrics-card-list fade-up">
+    <div class="metric-card">
+      <div class="metric-card-name">Insight tap-through rate</div>
+      <div class="metric-card-def">% of users who tap "See insights →" from the alert card</div>
+      <div class="metric-card-row">
+        <div class="metric-card-baseline"><div class="metric-card-bl-label">Baseline</div><div class="metric-card-bl-val">0% (doesn't exist)</div></div>
+        <div class="metric-card-target"><div class="metric-card-tgt-label">90-day Target</div><div class="metric-card-tgt-val">≥ 18%</div></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-name">Category overspend rate</div>
+      <div class="metric-card-def">% of budget-users who exceed their category budget in a week</div>
+      <div class="metric-card-row">
+        <div class="metric-card-baseline"><div class="metric-card-bl-label">Baseline</div><div class="metric-card-bl-val">~58% (est.)</div></div>
+        <div class="metric-card-target"><div class="metric-card-tgt-label">Target</div><div class="metric-card-tgt-val">↓ ≤ 42%</div></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-name">Budget setup rate</div>
+      <div class="metric-card-def">% of active users completing at least one category budget</div>
+      <div class="metric-card-row">
+        <div class="metric-card-baseline"><div class="metric-card-bl-label">Baseline</div><div class="metric-card-bl-val">~4%</div></div>
+        <div class="metric-card-target"><div class="metric-card-tgt-label">Target</div><div class="metric-card-tgt-val">≥ 22%</div></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-name">D30 wallet retention</div>
+      <div class="metric-card-def">% still transacting via Amazon Pay wallet 30 days after first Smart Alert</div>
+      <div class="metric-card-row">
+        <div class="metric-card-baseline"><div class="metric-card-bl-label">Baseline</div><div class="metric-card-bl-val">Existing</div></div>
+        <div class="metric-card-target"><div class="metric-card-tgt-label">Target</div><div class="metric-card-tgt-val">+8 pp lift</div></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-name">Alert dismiss rate</div>
+      <div class="metric-card-def">% dismissed via × within 2 seconds — proxy for relevance failure</div>
+      <div class="metric-card-row">
+        <div class="metric-card-baseline"><div class="metric-card-bl-label">Baseline</div><div class="metric-card-bl-val">—</div></div>
+        <div class="metric-card-target"><div class="metric-card-tgt-label">Target</div><div class="metric-card-tgt-val">≤ 15%</div></div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-name">Negative feedback rate</div>
+      <div class="metric-card-def">Users who disable Smart Assist within 7 days of first exposure</div>
+      <div class="metric-card-row">
+        <div class="metric-card-baseline"><div class="metric-card-bl-label">Baseline</div><div class="metric-card-bl-val">—</div></div>
+        <div class="metric-card-target"><div class="metric-card-tgt-label">Target</div><div class="metric-card-tgt-val">≤ 8%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;">
+
+<!-- SECTION: IMPACT -->
+<section class="cs-section fade-up" id="impact">
+  <div class="cs-label"><span class="cs-num">11</span> Projected Impact</div>
+  <h2 class="cs-h2">Conservative projections. <em>Real behavioral leverage.</em></h2>
+  <p class="cs-body">Impact projections are grounded in comparable feature launches from Mint, YNAB, and CRED—adjusted for Amazon Pay's user scale and transaction frequency. These assume a gradual rollout starting at 5% of DAU.</p>
+
+  <div class="impact-hero fade-up">
+    <div>
+      <div class="impact-big">28M</div>
+      <div class="impact-label">users reached at 5% DAU rollout within 90 days</div>
+    </div>
+    <div>
+      <div class="impact-big">+8pp</div>
+      <div class="impact-label">projected lift in D30 wallet retention — highest value metric</div>
+    </div>
+    <div>
+      <div class="impact-big">−16%</div>
+      <div class="impact-label">projected reduction in category overspend among engaged users</div>
+    </div>
+  </div>
+
+  <div class="stat-grid stat-grid-3 fade-up" style="margin-top:24px;">
+    <div class="stat-card">
+      <div class="stat-number num-orange">₹0</div>
+      <div class="stat-label">Incremental Infrastructure Cost</div>
+      <div class="stat-desc">Rule-based logic runs on existing transaction data. No new ML pipeline. No new data warehouse. Engineering estimate: 3-week sprint for backend + 2-week UI build.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number num-orange">V2</div>
+      <div class="stat-label">Natural Upsell Vector</div>
+      <div class="stat-desc">V2 can introduce Amazon Pay Later nudges ("You're over budget — split this payment?") or cashback prompts at category budget milestones. Trust built in V1 unlocks monetization in V2.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number num-orange">LTV</div>
+      <div class="stat-label">Long-term Value Play</div>
+      <div class="stat-desc">Users who engage with financial insight features show 2.3× higher LTV in comparable fintech products (CRED data, 2023). Awareness → trust → product depth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: DESIGN SYSTEM -->
+<section class="cs-section fade-up">
+  <div class="cs-label"><span class="cs-num">12</span> Design System Tokens</div>
+  <h2 class="cs-h2">Built on Amazon Pay's language. <em>Extended, not replaced.</em></h2>
+
+  <div class="two-col fade-up">
+    <div>
+      <div style="margin-bottom:24px;">
+        <div class="type-label" style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Color Tokens</div>
+        <div class="token-list">
+          <div class="token-row">
+            <div class="token-swatch" style="background:#FF9900"></div>
+            <div class="token-info">
+              <div class="token-name">amz-orange · #FF9900</div>
+              <div class="token-desc">Primary brand · Alert accent · CTA</div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div class="token-swatch" style="background:#131921"></div>
+            <div class="token-info">
+              <div class="token-name">amz-navy · #131921</div>
+              <div class="token-desc">Surface · Headers · Navigation</div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div class="token-swatch" style="background:#00897B"></div>
+            <div class="token-info">
+              <div class="token-name">smart-teal · #00897B</div>
+              <div class="token-desc">Suggestions · Healthy spend · Positive</div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div class="token-swatch" style="background:#DC2626"></div>
+            <div class="token-info">
+              <div class="token-name">alert-red · #DC2626</div>
+              <div class="token-desc">Budget exceeded · Critical threshold</div>
+            </div>
+          </div>
+          <div class="token-row">
+            <div class="token-swatch" style="background:#F9FAFB;border:1px solid var(--border)"></div>
+            <div class="token-info">
+              <div class="token-name">surface · #F9FAFB</div>
+              <div class="token-desc">Card backgrounds · Input fields</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:16px;">
+        <div class="type-label" style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Typography</div>
+        <div class="type-card">
+          <div class="type-sample-xl">Plus Jakarta Sans 800</div>
+          <div class="type-label">Headings · Labels · CTAs</div>
+          <div class="type-sample-body">Regular 400 for body copy — readable at 13–15px on mobile screens, with sufficient line-height for dense financial data.</div>
+          <div class="type-label">Body copy · Descriptions</div>
+          <div class="type-sample-mono">₹2,000 · APY2401 · 75%</div>
+          <div class="type-label" style="margin-bottom:0">Mono · Amounts · Transaction IDs</div>
+        </div>
+      </div>
+      <div>
+        <div class="type-label" style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Spacing Scale</div>
+        <div class="spacing-card">
+          <div class="spacing-scale">
+            <div class="spacing-col"><div class="spacing-bar" style="height:4px;opacity:0.25"></div><div class="spacing-val">4</div></div>
+            <div class="spacing-col"><div class="spacing-bar" style="height:8px;opacity:0.35"></div><div class="spacing-val">8</div></div>
+            <div class="spacing-col"><div class="spacing-bar" style="height:12px;opacity:0.45"></div><div class="spacing-val">12</div></div>
+            <div class="spacing-col"><div class="spacing-bar" style="height:16px;opacity:0.55"></div><div class="spacing-val">16</div></div>
+            <div class="spacing-col"><div class="spacing-bar" style="height:24px;opacity:0.65"></div><div class="spacing-val">24</div></div>
+            <div class="spacing-col"><div class="spacing-bar" style="height:32px;opacity:0.8"></div><div class="spacing-val">32</div></div>
+            <div class="spacing-col"><div class="spacing-bar" style="height:48px;opacity:1"></div><div class="spacing-val">48</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: KEY TAKEAWAY -->
+<section class="cs-section fade-up">
+  <div class="cs-label"><span class="cs-num">13</span> Key Takeaway</div>
+  <h2 class="cs-h2">The best features don't add to the experience. They <em>complete it.</em></h2>
+  <div class="two-col" style="gap:40px;">
+    <p class="cs-body" style="margin-bottom:0">Spend Smart Assist doesn't change how Amazon Pay works. It changes how Amazon Pay feels. Every payment already contains a story—a category, a pattern, a moment in someone's week. We just made that story legible, at the exact moment the user is ready to hear it.</p>
+    <p class="cs-body" style="margin-bottom:0">This is the design philosophy that guides the feature at every level: behavioral timing over brute-force notification, category specificity over vague totals, user control over system assumption, and progressive depth over feature maximalism. The feature is small. The lever it pulls is not.</p>
+  </div>
+</section>
+
+</div><!-- /max-width -->
+
+<!-- RECRUITER SECTION -->
+<section class="recruiter-section">
+  <div class="recruiter-inner">
+    <h2 class="recruiter-title">Why this matters to a team like Amazon's</h2>
+    <div class="recruiter-points">
+      <div class="recruiter-point">
+        <div class="rp-icon">🎯</div>
+        <div class="rp-text">This case study demonstrates that great UX isn't about adding screens — it's about finding the one existing moment where behavioral intervention delivers maximum value, then designing for it with surgical precision. The post-payment screen was always there. This is what it takes to see it.</div>
+      </div>
+      <div class="recruiter-point">
+        <div class="rp-icon">⚖️</div>
+        <div class="rp-text">Every decision here reflects Amazon's "conversion-first, customer-obsessed" tension honestly — the feature never blocks a payment, never adds steps, and includes a privacy commitment by default. It is designed to earn trust in a context where trust is the product.</div>
+      </div>
+      <div class="recruiter-point">
+        <div class="rp-icon">🔬</div>
+        <div class="rp-text">The design is grounded in real behavioral psychology (Peak-End Rule, Loss Aversion, Implementation Intention), scoped to be shippable in a single sprint, measurable from day one, and extensible into a monetizable V2. This is how mid-to-senior UX thinking actually works in product organizations that ship.</div>
+      </div>
+    </div>
+    <div class="recruiter-byline">UX Case Study · Amazon Pay Wallet · Spend Smart Assist · Aqwa</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">amazon<span>pay</span> · Aqwa</div>
+  <div class="footer-note">Spend Smart Assist — UX Case Study · Portfolio Work · 2024</div>
+</footer>
+
+<script>
+// Hamburger nav
+function toggleNav() {
+  const drawer = document.getElementById('navDrawer');
+  const overlay = document.getElementById('navOverlay');
+  const btn = document.getElementById('navHamburger');
+  const isOpen = drawer.classList.contains('open');
+  if (isOpen) {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    btn.classList.remove('open');
+  } else {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+function closeNav() {
+  document.getElementById('navDrawer').classList.remove('open');
+  document.getElementById('navOverlay').classList.remove('open');
+  document.getElementById('navHamburger').classList.remove('open');
+}
+
+// Screen switcher
+function showScreen(n) {
+  document.querySelectorAll('.screen-payment, .screen-insights, .screen-settings').forEach(s => {
+    s.classList.remove('active');
+    s.style.opacity = '0';
+    s.style.pointerEvents = 'none';
+  });
+  const target = document.getElementById('screen' + n);
+  if (target) {
+    target.classList.add('active');
+    target.style.opacity = '1';
+    target.style.pointerEvents = 'all';
+  }
+}
+
+function setTab(el) {
+  document.querySelectorAll('.phone-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Set initial screen visibility
+document.getElementById('screen1').style.opacity = '1';
+document.getElementById('screen1').style.pointerEvents = 'all';
+document.getElementById('screen2').style.opacity = '0';
+document.getElementById('screen2').style.pointerEvents = 'none';
+document.getElementById('screen3').style.opacity = '0';
+document.getElementById('screen3').style.pointerEvents = 'none';
+
+// Scroll fade-up
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+fadeEls.forEach(el => observer.observe(el));
+
+// Nav active states + scroll progress + back-to-top
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const drawerLinks = document.querySelectorAll('.nav-drawer a');
+const progressBar = document.getElementById('scroll-progress');
+const backToTop = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', () => {
+  // Scroll progress
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+
+  // Back to top
+  if (scrollTop > 400) backToTop.classList.add('visible');
+  else backToTop.classList.remove('visible');
+
+  // Nav highlight
+  let current = '';
+  sections.forEach(s => {
+    if (scrollTop >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amz-orange)' : '';
+  });
+  drawerLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amz-orange)' : '';
+  });
+});
+</script>
+</body>
+</html>
